@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Data Structure Visualizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <a href="index.html" class="home-btn">Home</a>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .home-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .home-btn:hover {
+            background-color: #0056b3;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e6e6e6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #0ea5e9;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #0ea5e9, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .input-section {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .array-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 14px 18px;
+            border: 2px solid #475569;
+            border-radius: 8px;
+            background-color: #1e293b;
+            color: #f8fafc;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .array-input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #0ea5e9, #3b82f6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-secondary {
+            background: #475569;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #64748b;
+            transform: translateY(-2px);
+        }
+
+        .tree-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tree-btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 18px 10px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid #475569;
+            border-radius: 10px;
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tree-btn i {
+            font-size: 1.8rem;
+            color: #0ea5e9;
+        }
+
+        .tree-btn:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: #0ea5e9;
+            transform: translateY(-5px);
+        }
+
+        .tree-btn.active {
+            background: rgba(14, 165, 233, 0.15);
+            border-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+
+        .visualization-section {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            min-height: 500px;
+            position: relative;
+            overflow: auto;
+        }
+
+        .tree-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #0ea5e9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tree-container {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .tree {
+            position: relative;
+            margin: 40px auto;
+        }
+
+        .node {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            z-index: 2;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .bst-node, .avl-node, .heap-node {
+            background: linear-gradient(to bottom right, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .rb-node-red {
+            background: linear-gradient(to bottom right, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .rb-node-black {
+            background: linear-gradient(to bottom right, #1e293b, #0f172a);
+            color: white;
+        }
+
+        .b-tree-node {
+            background: linear-gradient(to bottom right, #8b5cf6, #7c3aed);
+            color: white;
+            border-radius: 8px;
+            width: auto;
+            min-width: 60px;
+            padding: 0 10px;
+            height: 60px;
+        }
+
+        .hash-table-node {
+            background: linear-gradient(to bottom right, #10b981, #059669);
+            color: white;
+            border-radius: 8px;
+            width: auto;
+            min-width: 70px;
+            padding: 0 10px;
+            height: 60px;
+            flex-direction: column;
+        }
+
+        .node-value {
+            font-size: 1.1rem;
+        }
+
+        .node-extra {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .line {
+            position: absolute;
+            background-color: #64748b;
+            height: 2px;
+            z-index: 1;
+            transform-origin: 0 0;
+        }
+
+        .operations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .op-btn {
+            padding: 12px 20px;
+            background: #475569;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .op-btn:hover {
+            background: #64748b;
+            transform: translateY(-2px);
+        }
+
+        .info-panel {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 5px solid #0ea5e9;
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #0ea5e9;
+        }
+
+        .info-content {
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .complexity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .complexity-table th, .complexity-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #475569;
+        }
+
+        .complexity-table th {
+            background-color: rgba(14, 165, 233, 0.1);
+            color: #0ea5e9;
+        }
+
+        .complexity-table tr:hover {
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1100px) {
+            .tree-btn {
+                min-width: 150px;
+            }
+            
+            .tree-container {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tree-btn {
+                min-width: 120px;
+                padding: 15px 5px;
+                font-size: 1rem;
+            }
+            
+            .array-input {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tree"></i> Tree Data Structure Visualizer</h1>
+            <p class="subtitle">Visualize and interact with various tree-based data structures. Enter an array of numbers and select a data structure to see it visualized with all operations.</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-group">
+                <label class="input-label">Enter comma-separated numbers:</label>
+                <input type="text" id="arrayInput" class="array-input" placeholder="e.g., 50, 30, 70, 20, 40, 60, 80, 10, 25, 35, 45">
+                <button id="generateBtn" class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i> Generate Structures
+                </button>
+                <button id="randomBtn" class="btn btn-secondary">
+                    <i class="fas fa-random"></i> Random Array
+                </button>
+            </div>
+        </section>
+
+        <section class="tree-selector">
+            <button class="tree-btn" data-tree="bst">
+                <i class="fas fa-project-diagram"></i>
+                Binary Search Tree
+            </button>
+            <button class="tree-btn" data-tree="avl">
+                <i class="fas fa-balance-scale"></i>
+                AVL Tree
+            </button>
+            <button class="tree-btn" data-tree="rb">
+                <i class="fas fa-palette"></i>
+                Red-Black Tree
+            </button>
+            <button class="tree-btn" data-tree="heap">
+                <i class="fas fa-layer-group"></i>
+                Min-Heap
+            </button>
+            <button class="tree-btn" data-tree="hash">
+                <i class="fas fa-table"></i>
+                Hash Table
+            </button>
+            <button class="tree-btn" data-tree="b-tree">
+                <i class="fas fa-sitemap"></i>
+                B-Tree (Order 3)
+            </button>
+        </section>
+
+        <section class="visualization-section">
+            <div class="tree-title">
+                <i class="fas fa-project-diagram"></i>
+                <span id="currentTree">Binary Search Tree</span>
+            </div>
+            <div class="tree-container" id="treeContainer">
+                <!-- Tree visualization will be rendered here -->
+                <div class="tree" id="treeVisualization"></div>
+            </div>
+        </section>
+
+        <section class="operations">
+            <button class="op-btn" id="insertBtn">
+                <i class="fas fa-plus-circle"></i> Insert Random Node
+            </button>
+            <button class="op-btn" id="deleteBtn">
+                <i class="fas fa-minus-circle"></i> Delete Random Node
+            </button>
+            <button class="op-btn" id="searchBtn">
+                <i class="fas fa-search"></i> Search Random Value
+            </button>
+            <button class="op-btn" id="traverseBtn">
+                <i class="fas fa-shoe-prints"></i> Traverse (In-Order)
+            </button>
+            <button class="op-btn" id="resetBtn">
+                <i class="fas fa-redo"></i> Reset Visualization
+            </button>
+        </section>
+
+        <section class="info-panel">
+            <h3 class="info-title" id="infoTitle">Binary Search Tree Information</h3>
+            <div class="info-content" id="infoContent">
+                <p>A Binary Search Tree (BST) is a node-based binary tree data structure where each node has at most two children, referred to as the left child and the right child.</p>
+                <p>For each node, all elements in the left subtree are less than the node, and all elements in the right subtree are greater than the node.</p>
+                
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Average Case</th>
+                            <th>Worst Case</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Search</td>
+                            <td>O(log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Insert</td>
+                            <td>O(log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Delete</td>
+                            <td>O(log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Tree Data Structure Visualizer | Created with HTML, CSS & JavaScript</p>
+            <p>Visualizes Heaps, Hash Tables, BST, AVL Trees, Red-Black Trees, and B-Trees</p>
+        </footer>
+    </div>
+
+    <script>
+        // Global variables
+        let currentArray = [];
+        let currentTreeType = 'bst';
+        let treeData = {
+            bst: { root: null, type: 'bst' },
+            avl: { root: null, type: 'avl' },
+            rb: { root: null, type: 'rb' },
+            heap: { array: [], type: 'heap' },
+            hash: { table: [], size: 10, type: 'hash' },
+            btree: { root: null, order: 3, type: 'btree' }
+        };
+
+        // DOM Elements
+        const arrayInput = document.getElementById('arrayInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const randomBtn = document.getElementById('randomBtn');
+        const treeButtons = document.querySelectorAll('.tree-btn');
+        const treeContainer = document.getElementById('treeContainer');
+        const treeVisualization = document.getElementById('treeVisualization');
+        const currentTreeElement = document.getElementById('currentTree');
+        const infoTitle = document.getElementById('infoTitle');
+        const infoContent = document.getElementById('infoContent');
+        const insertBtn = document.getElementById('insertBtn');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const searchBtn = document.getElementById('searchBtn');
+        const traverseBtn = document.getElementById('traverseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Initialize with a default array
+        arrayInput.value = "50, 30, 70, 20, 40, 60, 80, 10, 25, 35, 45";
+        
+        // Generate random array
+        function generateRandomArray() {
+            const length = Math.floor(Math.random() * 10) + 8; // 8 to 17 elements
+            const arr = [];
+            for (let i = 0; i < length; i++) {
+                arr.push(Math.floor(Math.random() * 100) + 1);
+            }
+            // Remove duplicates
+            return [...new Set(arr)];
+        }
+
+        // Parse input array
+        function parseInputArray() {
+            const input = arrayInput.value.trim();
+            if (!input) return generateRandomArray();
+            
+            const arr = input.split(',').map(item => {
+                const num = parseInt(item.trim());
+                return isNaN(num) ? null : num;
+            }).filter(item => item !== null);
+            
+            // Remove duplicates
+            return [...new Set(arr)];
+        }
+
+        // Node classes for different trees
+        class BSTNode {
+            constructor(value) {
+                this.value = value;
+                this.left = null;
+                this.right = null;
+                this.x = 0;
+                this.y = 0;
+            }
+        }
+
+        class AVLNode {
+            constructor(value) {
+                this.value = value;
+                this.left = null;
+                this.right = null;
+                this.height = 1;
+                this.x = 0;
+                this.y = 0;
+            }
+        }
+
+        class RBNode {
+            constructor(value, color = 'red') {
+                this.value = value;
+                this.left = null;
+                this.right = null;
+                this.color = color; // 'red' or 'black'
+                this.x = 0;
+                this.y = 0;
+            }
+        }
+
+        class BTreeNode {
+            constructor(isLeaf = true) {
+                this.keys = [];
+                this.children = [];
+                this.isLeaf = isLeaf;
+                this.x = 0;
+                this.y = 0;
+            }
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            generateBtn.addEventListener('click', () => {
+                currentArray = parseInputArray();
+                generateAllTrees();
+                renderTree(currentTreeType);
+            });
+
+            randomBtn.addEventListener('click', () => {
+                currentArray = generateRandomArray();
+                arrayInput.value = currentArray.join(', ');
+                generateAllTrees();
+                renderTree(currentTreeType);
+            });
+
+            treeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const treeType = button.getAttribute('data-tree');
+                    setActiveTree(treeType);
+                });
+            });
+
+            insertBtn.addEventListener('click', () => {
+                if (currentArray.length === 0) return;
+                
+                const newValue = Math.floor(Math.random() * 100) + 1;
+                currentArray.push(newValue);
+                arrayInput.value = currentArray.join(', ');
+                
+                generateAllTrees();
+                renderTree(currentTreeType);
+                
+                // Highlight the new node
+                setTimeout(() => {
+                    highlightNode(newValue, 'inserted');
+                }, 500);
+            });
+
+            deleteBtn.addEventListener('click', () => {
+                if (currentArray.length === 0) return;
+                
+                const randomIndex = Math.floor(Math.random() * currentArray.length);
+                const deletedValue = currentArray[randomIndex];
+                
+                // Highlight the node to be deleted
+                highlightNode(deletedValue, 'deleted');
+                
+                setTimeout(() => {
+                    currentArray.splice(randomIndex, 1);
+                    arrayInput.value = currentArray.join(', ');
+                    generateAllTrees();
+                    renderTree(currentTreeType);
+                }, 1000);
+            });
+
+            searchBtn.addEventListener('click', () => {
+                if (currentArray.length === 0) return;
+                
+                const randomIndex = Math.floor(Math.random() * currentArray.length);
+                const searchValue = currentArray[randomIndex];
+                
+                highlightNode(searchValue, 'found');
+            });
+
+            traverseBtn.addEventListener('click', () => {
+                if (currentTreeType === 'bst' || currentTreeType === 'avl' || currentTreeType === 'rb') {
+                    performTraversal();
+                } else if (currentTreeType === 'heap') {
+                    alert('Heap traversal: ' + treeData.heap.array.join(' → '));
+                }
+            });
+
+            resetBtn.addEventListener('click', () => {
+                currentArray = parseInputArray();
+                generateAllTrees();
+                renderTree(currentTreeType);
+            });
+
+            // Initialize with default values
+            currentArray = parseInputArray();
+            generateAllTrees();
+            renderTree(currentTreeType);
+            setActiveTree('bst');
+        }
+
+        // Set active tree type
+        function setActiveTree(treeType) {
+            currentTreeType = treeType;
+            
+            // Update active button
+            treeButtons.forEach(button => {
+                if (button.getAttribute('data-tree') === treeType) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+            
+            // Update tree title
+            const treeNames = {
+                bst: 'Binary Search Tree',
+                avl: 'AVL Tree',
+                rb: 'Red-Black Tree',
+                heap: 'Min-Heap',
+                hash: 'Hash Table',
+                'b-tree': 'B-Tree (Order 3)'
+            };
+            
+            currentTreeElement.textContent = treeNames[treeType];
+            updateInfoPanel(treeType);
+            renderTree(treeType);
+        }
+
+        // Update information panel
+        function updateInfoPanel(treeType) {
+            const info = {
+                bst: {
+                    title: 'Binary Search Tree',
+                    content: `
+                        <p>A Binary Search Tree (BST) is a node-based binary tree data structure where each node has at most two children, referred to as the left child and the right child.</p>
+                        <p>For each node, all elements in the left subtree are less than the node, and all elements in the right subtree are greater than the node.</p>
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Average Case</th>
+                                    <th>Worst Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Search</td>
+                                    <td>O(log n)</td>
+                                    <td>O(n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert</td>
+                                    <td>O(log n)</td>
+                                    <td>O(n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Delete</td>
+                                    <td>O(log n)</td>
+                                    <td>O(n)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                avl: {
+                    title: 'AVL Tree',
+                    content: `
+                        <p>An AVL tree is a self-balancing Binary Search Tree where the difference between heights of left and right subtrees cannot be more than one for all nodes.</p>
+                        <p>This property ensures that the tree remains balanced, which guarantees O(log n) time complexity for search, insert, and delete operations.</p>
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Average Case</th>
+                                    <th>Worst Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Search</td>
+                                    <td>O(log n)</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert</td>
+                                    <td>O(log n)</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Delete</td>
+                                    <td>O(log n)</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                rb: {
+                    title: 'Red-Black Tree',
+                    content: `
+                        <p>A Red-Black Tree is a self-balancing Binary Search Tree where each node has an extra bit for color (red or black).</p>
+                        <p>These color bits are used to ensure the tree remains approximately balanced during insertions and deletions.</p>
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Average Case</th>
+                                    <th>Worst Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Search</td>
+                                    <td>O(log n)</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert</td>
+                                    <td>O(log n)</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Delete</td>
+                                    <td>O(log n)</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                heap: {
+                    title: 'Min-Heap',
+                    content: `
+                        <p>A Min-Heap is a complete binary tree where the value of each node is less than or equal to the values of its children.</p>
+                        <p>This property ensures that the smallest element is always at the root, making it efficient for priority queue operations.</p>
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Time Complexity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Get Min</td>
+                                    <td>O(1)</td>
+                                </tr>
+                                <tr>
+                                    <td>Extract Min</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Decrease Key</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                hash: {
+                    title: 'Hash Table',
+                    content: `
+                        <p>A Hash Table is a data structure that implements an associative array abstract data type, a structure that can map keys to values.</p>
+                        <p>It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found.</p>
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Average Case</th>
+                                    <th>Worst Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Search</td>
+                                    <td>O(1)</td>
+                                    <td>O(n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert</td>
+                                    <td>O(1)</td>
+                                    <td>O(n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Delete</td>
+                                    <td>O(1)</td>
+                                    <td>O(n)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                'b-tree': {
+                    title: 'B-Tree (Order 3)',
+                    content: `
+                        <p>A B-Tree is a self-balancing tree data structure that maintains sorted data and allows searches, sequential access, insertions, and deletions in logarithmic time.</p>
+                        <p>B-Trees are optimized for systems that read and write large blocks of data, commonly used in databases and file systems.</p>
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Time Complexity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Search</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Delete</td>
+                                    <td>O(log n)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                }
+            };
+            
+            infoTitle.textContent = info[treeType].title;
+            infoContent.innerHTML = info[treeType].content;
+        }
+
+        // Generate all tree structures from current array
+        function generateAllTrees() {
+            // BST
+            treeData.bst.root = buildBST(currentArray);
+            
+            // AVL Tree
+            treeData.avl.root = buildAVL(currentArray);
+            
+            // Red-Black Tree
+            treeData.rb.root = buildRBTree(currentArray);
+            
+            // Min-Heap
+            treeData.heap.array = buildMinHeap([...currentArray]);
+            
+            // Hash Table
+            treeData.hash.table = buildHashTable(currentArray);
+            
+            // B-Tree
+            treeData.btree.root = buildBTree(currentArray, 3);
+        }
+
+        // Build BST from array
+        function buildBST(arr) {
+            if (arr.length === 0) return null;
+            
+            let root = new BSTNode(arr[0]);
+            
+            for (let i = 1; i < arr.length; i++) {
+                insertBST(root, arr[i]);
+            }
+            
+            return root;
+        }
+
+        function insertBST(root, value) {
+            if (!root) return new BSTNode(value);
+            
+            if (value < root.value) {
+                root.left = insertBST(root.left, value);
+            } else if (value > root.value) {
+                root.right = insertBST(root.right, value);
+            }
+            
+            return root;
+        }
+
+        // Build AVL Tree from array
+        function buildAVL(arr) {
+            if (arr.length === 0) return null;
+            
+            let root = null;
+            
+            for (let i = 0; i < arr.length; i++) {
+                root = insertAVL(root, arr[i]);
+            }
+            
+            return root;
+        }
+
+        function insertAVL(node, value) {
+            if (!node) return new AVLNode(value);
+            
+            if (value < node.value) {
+                node.left = insertAVL(node.left, value);
+            } else if (value > node.value) {
+                node.right = insertAVL(node.right, value);
+            } else {
+                return node; // Duplicate values not allowed
+            }
+            
+            // Update height
+            node.height = 1 + Math.max(
+                getHeight(node.left), 
+                getHeight(node.right)
+            );
+            
+            // Check balance factor
+            const balance = getBalance(node);
+            
+            // Left Left Case
+            if (balance > 1 && value < node.left.value) {
+                return rightRotate(node);
+            }
+            
+            // Right Right Case
+            if (balance < -1 && value > node.right.value) {
+                return leftRotate(node);
+            }
+            
+            // Left Right Case
+            if (balance > 1 && value > node.left.value) {
+                node.left = leftRotate(node.left);
+                return rightRotate(node);
+            }
+            
+            // Right Left Case
+            if (balance < -1 && value < node.right.value) {
+                node.right = rightRotate(node.right);
+                return leftRotate(node);
+            }
+            
+            return node;
+        }
+
+        function getHeight(node) {
+            return node ? node.height : 0;
+        }
+
+        function getBalance(node) {
+            return node ? getHeight(node.left) - getHeight(node.right) : 0;
+        }
+
+        function rightRotate(y) {
+            const x = y.left;
+            const T2 = x.right;
+            
+            x.right = y;
+            y.left = T2;
+            
+            y.height = Math.max(getHeight(y.left), getHeight(y.right)) + 1;
+            x.height = Math.max(getHeight(x.left), getHeight(x.right)) + 1;
+            
+            return x;
+        }
+
+        function leftRotate(x) {
+            const y = x.right;
+            const T2 = y.left;
+            
+            y.left = x;
+            x.right = T2;
+            
+            x.height = Math.max(getHeight(x.left), getHeight(x.right)) + 1;
+            y.height = Math.max(getHeight(y.left), getHeight(y.right)) + 1;
+            
+            return y;
+        }
+
+        // Build Red-Black Tree from array (simplified)
+        function buildRBTree(arr) {
+            if (arr.length === 0) return null;
+            
+            let root = new RBNode(arr[0], 'black');
+            
+            for (let i = 1; i < arr.length; i++) {
+                // Simplified RB insertion - just create a BST with alternating colors
+                root = insertRB(root, arr[i]);
+            }
+            
+            return root;
+        }
+
+        function insertRB(root, value) {
+            if (!root) return new RBNode(value);
+            
+            if (value < root.value) {
+                root.left = insertRB(root.left, value);
+                // Alternate colors for visualization
+                if (root.left) root.left.color = root.color === 'red' ? 'black' : 'red';
+            } else if (value > root.value) {
+                root.right = insertRB(root.right, value);
+                // Alternate colors for visualization
+                if (root.right) root.right.color = root.color === 'red' ? 'black' : 'red';
+            }
+            
+            return root;
+        }
+
+        // Build Min-Heap from array
+        function buildMinHeap(arr) {
+            // For visualization, we'll just sort the array
+            return [...arr].sort((a, b) => a - b);
+        }
+
+        // Build Hash Table from array
+        function buildHashTable(arr) {
+            const size = 10;
+            const table = Array(size).fill().map(() => []);
+            
+            for (let value of arr) {
+                const index = value % size;
+                table[index].push(value);
+            }
+            
+            return table;
+        }
+
+        // Build B-Tree from array (simplified)
+        function buildBTree(arr, order) {
+            // Simplified B-Tree for visualization
+            if (arr.length === 0) return null;
+            
+            const sorted = [...arr].sort((a, b) => a - b);
+            const root = new BTreeNode(false);
+            
+            // Split into groups for visualization
+            for (let i = 0; i < sorted.length; i += order) {
+                const node = new BTreeNode(true);
+                node.keys = sorted.slice(i, i + order);
+                root.children.push(node);
+            }
+            
+            // Add some keys to root for visualization
+            if (root.children.length > 0) {
+                root.keys = [root.children[0].keys[0]];
+                if (root.children.length > 1) {
+                    root.keys.push(root.children[1].keys[0]);
+                }
+            }
+            
+            return root;
+        }
+
+        // Render tree based on current tree type
+        function renderTree(treeType) {
+            treeVisualization.innerHTML = '';
+            
+            switch(treeType) {
+                case 'bst':
+                    renderBST(treeData.bst.root);
+                    break;
+                case 'avl':
+                    renderAVL(treeData.avl.root);
+                    break;
+                case 'rb':
+                    renderRBTree(treeData.rb.root);
+                    break;
+                case 'heap':
+                    renderHeap(treeData.heap.array);
+                    break;
+                case 'hash':
+                    renderHashTable(treeData.hash.table);
+                    break;
+                case 'b-tree':
+                    renderBTree(treeData.btree.root);
+                    break;
+            }
+        }
+
+        // Render BST
+        function renderBST(root) {
+            if (!root) return;
+            
+            // Calculate node positions
+            const positions = calculateTreePositions(root, 'binary');
+            
+            // Draw lines first (so they appear behind nodes)
+            positions.forEach(nodePos => {
+                if (nodePos.parentX !== null) {
+                    drawLine(nodePos.parentX, nodePos.parentY, nodePos.x, nodePos.y);
+                }
+            });
+            
+            // Draw nodes
+            positions.forEach(nodePos => {
+                drawNode(nodePos.x, nodePos.y, nodePos.value, 'bst-node', nodePos.value);
+            });
+        }
+
+        // Render AVL Tree
+        function renderAVL(root) {
+            if (!root) return;
+            
+            // Calculate node positions
+            const positions = calculateTreePositions(root, 'binary');
+            
+            // Draw lines
+            positions.forEach(nodePos => {
+                if (nodePos.parentX !== null) {
+                    drawLine(nodePos.parentX, nodePos.parentY, nodePos.x, nodePos.y);
+                }
+            });
+            
+            // Draw nodes
+            positions.forEach(nodePos => {
+                drawNode(nodePos.x, nodePos.y, nodePos.value, 'avl-node', nodePos.value);
+            });
+        }
+
+        // Render Red-Black Tree
+        function renderRBTree(root) {
+            if (!root) return;
+            
+            // Calculate node positions
+            const positions = calculateTreePositions(root, 'binary');
+            
+            // Draw lines
+            positions.forEach(nodePos => {
+                if (nodePos.parentX !== null) {
+                    drawLine(nodePos.parentX, nodePos.parentY, nodePos.x, nodePos.y);
+                }
+            });
+            
+            // Draw nodes with colors
+            positions.forEach(nodePos => {
+                // In our simplified RB tree, we store color in the node
+                const node = findRBNode(root, nodePos.value);
+                const colorClass = node && node.color === 'red' ? 'rb-node-red' : 'rb-node-black';
+                drawNode(nodePos.x, nodePos.y, nodePos.value, colorClass, nodePos.value);
+            });
+        }
+
+        function findRBNode(root, value) {
+            if (!root) return null;
+            if (root.value === value) return root;
+            
+            if (value < root.value) {
+                return findRBNode(root.left, value);
+            } else {
+                return findRBNode(root.right, value);
+            }
+        }
+
+        // Render Min-Heap
+        function renderHeap(heapArray) {
+            if (heapArray.length === 0) return;
+            
+            // Calculate positions for heap (complete binary tree)
+            const levels = Math.ceil(Math.log2(heapArray.length + 1));
+            const containerWidth = treeContainer.clientWidth;
+            const nodeRadius = 25;
+            const levelHeight = 100;
+            
+            for (let i = 0; i < heapArray.length; i++) {
+                const level = Math.floor(Math.log2(i + 1));
+                const nodesInLevel = Math.pow(2, level);
+                const positionInLevel = i + 1 - Math.pow(2, level);
+                const x = (positionInLevel + 0.5) * (containerWidth / nodesInLevel);
+                const y = 50 + level * levelHeight;
+                
+                // Draw lines to children
+                const leftChildIndex = 2 * i + 1;
+                const rightChildIndex = 2 * i + 2;
+                
+                if (leftChildIndex < heapArray.length) {
+                    const childLevel = Math.floor(Math.log2(leftChildIndex + 1));
+                    const childNodesInLevel = Math.pow(2, childLevel);
+                    const childPositionInLevel = leftChildIndex + 1 - Math.pow(2, childLevel);
+                    const childX = (childPositionInLevel + 0.5) * (containerWidth / childNodesInLevel);
+                    const childY = 50 + childLevel * levelHeight;
+                    
+                    drawLine(x, y, childX, childY);
+                }
+                
+                if (rightChildIndex < heapArray.length) {
+                    const childLevel = Math.floor(Math.log2(rightChildIndex + 1));
+                    const childNodesInLevel = Math.pow(2, childLevel);
+                    const childPositionInLevel = rightChildIndex + 1 - Math.pow(2, childLevel);
+                    const childX = (childPositionInLevel + 0.5) * (containerWidth / childNodesInLevel);
+                    const childY = 50 + childLevel * levelHeight;
+                    
+                    drawLine(x, y, childX, childY);
+                }
+                
+                // Draw node
+                drawNode(x, y, heapArray[i], 'heap-node', heapArray[i]);
+            }
+        }
+
+        // Render Hash Table
+        function renderHashTable(hashTable) {
+            if (!hashTable || hashTable.length === 0) return;
+            
+            const containerWidth = treeContainer.clientWidth;
+            const containerHeight = treeContainer.clientHeight;
+            const bucketWidth = containerWidth / hashTable.length;
+            
+            hashTable.forEach((bucket, index) => {
+                const x = index * bucketWidth + bucketWidth / 2;
+                const y = 80;
+                
+                // Draw bucket
+                drawNode(x, y, `Bucket ${index}`, 'hash-table-node', `Bucket ${index}`);
+                
+                // Draw values in bucket
+                bucket.forEach((value, valueIndex) => {
+                    const valueY = y + 80 + valueIndex * 70;
+                    drawNode(x, valueY, value, 'bst-node', value);
+                    
+                    // Draw line from bucket to value
+                    drawLine(x, y + 30, x, valueY - 25);
+                });
+            });
+        }
+
+        // Render B-Tree
+        function renderBTree(root) {
+            if (!root) return;
+            
+            // Simplified B-Tree rendering
+            const containerWidth = treeContainer.clientWidth;
+            const startY = 80;
+            
+            // Draw root node
+            const rootX = containerWidth / 2;
+            const rootY = startY;
+            drawBTreeNode(rootX, rootY, root.keys, 'root');
+            
+            // Draw children
+            if (root.children && root.children.length > 0) {
+                const childSpacing = containerWidth / (root.children.length + 1);
+                
+                root.children.forEach((child, index) => {
+                    const childX = (index + 1) * childSpacing;
+                    const childY = rootY + 120;
+                    
+                    drawBTreeNode(childX, childY, child.keys, 'leaf');
+                    
+                    // Draw line from root to child
+                    drawLine(rootX, rootY + 30, childX, childY - 30);
+                });
+            }
+        }
+
+        function drawBTreeNode(x, y, keys, type) {
+            const node = document.createElement('div');
+            node.className = 'node b-tree-node';
+            node.style.left = `${x - 40}px`;
+            node.style.top = `${y}px`;
+            node.style.width = 'auto';
+            node.style.minWidth = `${Math.max(60, keys.length * 25)}px`;
+            
+            const keysText = keys.join(', ');
+            node.innerHTML = `
+                <div class="node-value">${keysText}</div>
+                <div class="node-extra">${type}</div>
+            `;
+            
+            treeVisualization.appendChild(node);
+        }
+
+        // Calculate tree node positions for binary trees
+        function calculateTreePositions(root, treeType) {
+            const positions = [];
+            const containerWidth = treeContainer.clientWidth;
+            const startY = 80;
+            const levelHeight = 100;
+            
+            function calculatePositions(node, x, y, level, parentX, parentY) {
+                if (!node) return;
+                
+                positions.push({
+                    value: node.value,
+                    x: x,
+                    y: y,
+                    parentX: parentX,
+                    parentY: parentY
+                });
+                
+                const horizontalSpacing = containerWidth / Math.pow(2, level + 1);
+                
+                if (node.left) {
+                    calculatePositions(
+                        node.left, 
+                        x - horizontalSpacing, 
+                        y + levelHeight, 
+                        level + 1,
+                        x,
+                        y
+                    );
+                }
+                
+                if (node.right) {
+                    calculatePositions(
+                        node.right, 
+                        x + horizontalSpacing, 
+                        y + levelHeight, 
+                        level + 1,
+                        x,
+                        y
+                    );
+                }
+            }
+            
+            calculatePositions(root, containerWidth / 2, startY, 0, null, null);
+            return positions;
+        }
+
+        // Draw a node
+        function drawNode(x, y, value, className, id) {
+            const node = document.createElement('div');
+            node.className = `node ${className}`;
+            node.style.left = `${x - 25}px`;
+            node.style.top = `${y}px`;
+            node.textContent = value;
+            node.id = `node-${id}`;
+            treeVisualization.appendChild(node);
+        }
+
+        // Draw a line between two points
+        function drawLine(x1, y1, x2, y2) {
+            const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+            
+            const line = document.createElement('div');
+            line.className = 'line';
+            line.style.width = `${length}px`;
+            line.style.left = `${x1}px`;
+            line.style.top = `${y1}px`;
+            line.style.transform = `rotate(${angle}deg)`;
+            
+            treeVisualization.appendChild(line);
+        }
+
+        // Highlight a node
+        function highlightNode(value, action) {
+            const node = document.getElementById(`node-${value}`);
+            if (!node) return;
+            
+            const originalColor = node.style.background;
+            
+            if (action === 'inserted') {
+                node.style.background = 'linear-gradient(to bottom right, #10b981, #059669)';
+                node.style.transform = 'scale(1.2)';
+            } else if (action === 'deleted') {
+                node.style.background = 'linear-gradient(to bottom right, #ef4444, #dc2626)';
+                node.style.transform = 'scale(1.1)';
+            } else if (action === 'found') {
+                node.style.background = 'linear-gradient(to bottom right, #f59e0b, #d97706)';
+                node.style.transform = 'scale(1.15)';
+            }
+            
+            setTimeout(() => {
+                node.style.background = originalColor;
+                node.style.transform = 'scale(1)';
+            }, 1500);
+        }
+
+        // Perform tree traversal
+        function performTraversal() {
+            let result = [];
+            
+            function inOrderTraversal(node) {
+                if (!node) return;
+                inOrderTraversal(node.left);
+                result.push(node.value);
+                inOrderTraversal(node.right);
+            }
+            
+            if (currentTreeType === 'bst') {
+                inOrderTraversal(treeData.bst.root);
+            } else if (currentTreeType === 'avl') {
+                inOrderTraversal(treeData.avl.root);
+            } else if (currentTreeType === 'rb') {
+                inOrderTraversal(treeData.rb.root);
+            }
+            
+            if (result.length > 0) {
+                alert(`In-Order Traversal: ${result.join(' → ')}`);
+                
+                // Highlight nodes in traversal order
+                let i = 0;
+                function highlightNext() {
+                    if (i < result.length) {
+                        highlightNode(result[i], 'found');
+                        i++;
+                        setTimeout(highlightNext, 800);
+                    }
+                }
+                highlightNext();
+            }
+        }
+
+        // Initialize the application
+        initEventListeners();
+    </script>
+</body>
+</html>
